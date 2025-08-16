@@ -1,8 +1,11 @@
 import { useState } from "react";
 import fetchWeather from "../services/weatherService.js";
 
-//Everything works as expected now
-export default function InputField({ getWeatherData, getHourlyForecast }) {
+export default function InputField({
+  getWeatherData,
+  getHourlyForecast,
+  getWeeklyForecast, // added prop for weekly forecast
+}) {
   const [text, setText] = useState("");
   const [currentCity, setCurrentCity] = useState("N/A");
 
@@ -14,10 +17,19 @@ export default function InputField({ getWeatherData, getHourlyForecast }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setCurrentCity(text); // save the typed city on submit
-    const weatherData = await fetchWeather(text); //Fetches the weather data of the submitted city/town from the API
-    await getWeatherData(weatherData);
-    await getHourlyForecast(weatherData);
-    console.log("Form submitted!");
+
+    try {
+      const weatherData = await fetchWeather(text); // Fetch the API data
+
+      // Call callbacks to update App.js state
+      await getWeatherData(weatherData);       // Current weather
+      await getHourlyForecast(weatherData);    // Hourly forecast
+      await getWeeklyForecast(weatherData);    // Weekly forecast
+
+      console.log("Form submitted and data updated!");
+    } catch (error) {
+      console.error("Error fetching weather data:", error);
+    }
   };
 
   return (

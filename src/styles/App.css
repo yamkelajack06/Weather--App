@@ -1,4 +1,4 @@
-::root {
+:root {
   --main-background-color: #1a2230;
   --secondary-color: #253b59;
   --button-color: #3498db;
@@ -107,7 +107,6 @@ body {
   height: 22vh;
 }
 
-
 .current-weather-details h4 {
   margin: .8rem 0;
 }
@@ -143,10 +142,42 @@ body {
   margin: .15rem;
 } 
 
+.weekly-forecast {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto; 
+  box-sizing: border-box;
+  padding: 0.5rem;
+}
 
+.weekly-forecast-card-container {
+  display: flex;
+  flex-direction: column; 
+  gap: 0.5rem;
+  overflow-y: auto;
+}
 
+.weekly-forecast-card {
+  background-color: var(--secondary-color);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
 
+.weekly-details {
+  margin: 0.25rem 0;
+}
 
+.weekly-details h2 {
+  margin: 0;
+  font-size: 1rem;
+}
 
-
-
+.weekly-details p {
+  margin: 0.2rem 0 0 0;
+  font-size: 0.85rem;
+}

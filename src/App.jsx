@@ -1,16 +1,15 @@
+import { useState } from "react";
 import CurrentWeather from "./components/currentWeather";
 import HourlyForecast from "./components/hourlyForecast";
+import WeeklyForecast from "./components/weeklyForecast";
 import InputField from "./components/inputField";
 import {
   getCurrentWeather,
   getThreeHourForecast,
   getWeeklyForecast,
 } from "./logic/weather";
-import { useState } from "react";
-import "./styles/App.css";
 
 export default function App() {
-  // Default weather object
   const defaultCurrentWeather = {
     location: "Unknown",
     description: "No data available",
@@ -22,86 +21,59 @@ export default function App() {
     uvIndex: 0,
   };
 
-  const defaultForecast = [
-    {
-      date: "2025-08-16",
-      time: "06:00:00",
-      temp: 15,
-      conditions: "Clear skies",
-      icon: "clear-day",
-    },
-    {
-      date: "2025-08-16",
-      time: "09:00:00",
-      temp: 18,
-      conditions: "Partly cloudy",
-      icon: "partly-cloudy-day",
-    },
-    {
-      date: "2025-08-16",
-      time: "12:00:00",
-      temp: 22,
-      conditions: "Sunny",
-      icon: "clear-day",
-    },
-    {
-      date: "2025-08-16",
-      time: "15:00:00",
-      temp: 20,
-      conditions: "Light rain",
-      icon: "rain",
-    },
-    {
-      date: "2025-08-16",
-      time: "18:00:00",
-      temp: 17,
-      conditions: "Overcast",
-      icon: "cloudy",
-    },
-    {
-      date: "2025-08-16",
-      time: "21:00:00",
-      temp: 14,
-      conditions: "Clear night",
-      icon: "clear-night",
-    },
+  const defaultHourlyForecast = [
+    { date: "N/A", time: "06:00", temp: 0, conditions: "No data", icon: "" },
+    { date: "N/A", time: "09:00", temp: 0, conditions: "No data", icon: "" },
+    { date: "N/A", time: "12:00", temp: 0, conditions: "No data", icon: "" },
+    { date: "N/A", time: "15:00", temp: 0, conditions: "No data", icon: "" },
+    { date: "N/A", time: "18:00", temp: 0, conditions: "No data", icon: "" },
+    { date: "N/A", time: "21:00", temp: 0, conditions: "No data", icon: "" },
   ];
 
-  //Now I need logic to use the fetch weather function, also use the getCurrent weather function
-  //Which will use whatever value the fetch weather function returns
-  const [currentWeather, setCurrentWeather] = useState(defaultCurrentWeather); //So far this is working as expected
-  const [currentForecast, setCurrentForecast] = useState(defaultForecast);
+  const defaultWeeklyForecast = Array(7).fill({
+    day: "N/A",
+    description: "No data",
+    tempMin: 0,
+    tempMax: 0,
+    icon: "",
+  });
 
-  const handleGetCurrentWeather = (data) => {
-    console.log(`Recieved current weather from input component: ${data}`);
-    setCurrentWeather(data);
+  const [currentWeather, setCurrentWeather] = useState(defaultCurrentWeather);
+  const [hourlyForecast, setHourlyForecast] = useState(defaultHourlyForecast);
+  const [weeklyForecast, setWeeklyForecast] = useState(defaultWeeklyForecast);
+
+  // Callbacks passed to InputField
+  const handleWeatherData = (data) => {
+    setCurrentWeather(getCurrentWeather(data));
   };
 
-  const handleSetCurrentForecast = (data) => {
-    console.log("Recieved current weather forecast");
-    setCurrentForecast(data);
+  const handleHourlyForecast = (data) => {
+    setHourlyForecast(getThreeHourForecast(data));
+  };
+
+  const handleWeeklyForecast = (data) => {
+    setWeeklyForecast(getWeeklyForecast(data));
   };
 
   return (
     <div className="App">
-      <h1 className="heading">Weather</h1>
-      <div className="weather-container">
-        <InputField
-          getWeatherData={handleGetCurrentWeather}
-          getHourlyForecast={handleSetCurrentForecast}
-        />
-        <div className="today-weather">
-          <CurrentWeather
-            defaultWeather={currentWeather}
-            weatherData={getCurrentWeather(currentWeather)}
-          />
-          <HourlyForecast
-            defaultForecast={defaultForecast}
-            hourlyForecast={getThreeHourForecast(currentForecast)}
-          />
-        </div>
-        <div className="weekly-forecast"></div>
-      </div>
+      <InputField
+        getWeatherData={handleWeatherData}
+        getHourlyForecast={handleHourlyForecast}
+        getWeeklyForecast={handleWeeklyForecast} // new callback
+      />
+      <CurrentWeather
+        weatherData={currentWeather}
+        defaultWeather={defaultCurrentWeather}
+      />
+      <HourlyForecast
+        hourlyForecast={hourlyForecast}
+        defaultForecast={defaultHourlyForecast}
+      />
+      <WeeklyForecast
+        weeklyForecast={weeklyForecast}
+        defaultForecast={defaultWeeklyForecast}
+      />
     </div>
   );
 }
