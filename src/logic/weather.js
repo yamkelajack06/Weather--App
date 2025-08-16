@@ -39,28 +39,8 @@ export const getCurrentWeather = (data) => {
   };
 };
 
+//Converts the temperature from deg F to deg C
 const fahrenheitToCelsius = (f) => {
   const c = ((f - 32) * 5) / 9;
   return `${c.toFixed(1)}°C`;
 }
-
-export const getWeather = async (location) => {
-  try {
-    const response = await fetch(
-      `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=us&key=V8L54L4S835LAYDHDW57YBLBS&contentType=json`
-    );
-
-    if (!response.ok) {
-      throw new Error(`Failed to fetch weather data for ${location}`);
-    }
-
-    const data = await response.json();
-
-    if (!data.address) {
-      console.log("Location not found");
-      return;
-    }
-  } catch (error) {
-    console.error(error);
-  }
-};
