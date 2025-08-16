@@ -1,7 +1,8 @@
 import { useState } from "react";
+import fetchWeather from "../services/weatherService.js";
 
 //Everything works as expected now
-export default function InputField() {
+export default function InputField({ getWeatherData }) {
   const [text, setText] = useState("");
   const [currentCity, setCurrentCity] = useState("N/A");
 
@@ -10,12 +11,12 @@ export default function InputField() {
     console.log("City: ", e.target.value);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setCurrentCity(text); // save the typed city on submit
+    const weatherData = await fetchWeather(text); //Fetches the weather data of the submitted city/town from the API
+    await getWeatherData(weatherData);
     console.log("Form submitted!");
-    console.log(`This is the current city now ${currentCity}`);
-    console.log(`Text is now ${text}`);
   };
 
   return (

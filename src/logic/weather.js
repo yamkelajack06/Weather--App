@@ -36,8 +36,11 @@ export const getCurrentWeather = (data) => {
     temperature: fahrenheitToCelsius(data.days[0].temp),
     feelsLikeTemp: fahrenheitToCelsius(data.days[0].feelslike),
     chancesOfRain: `Chance of rain: ${data.days[0].precipprob}%`,
+    uvIndex: data.days[0].uvindex,   
+    wind: data.days[0].windspeed,        
   };
 };
+
 
 //Converts the temperature from deg F to deg C
 const fahrenheitToCelsius = (f) => {

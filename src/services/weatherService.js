@@ -1,7 +1,7 @@
 //Fetches the data from the weather api
 import { useEffect} from "react";
 
-export default async function getWeather (location) {
+export default async function fetchtWeather (location) {
   try {
     const response = await fetch(
       `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=us&key=V8L54L4S835LAYDHDW57YBLBS&contentType=json`
@@ -17,6 +17,7 @@ export default async function getWeather (location) {
       throw new Error("Location not found");
     }
 
+    console.log("Succesfully fetched weather data from API");
     return data;
 
   } catch (error) {

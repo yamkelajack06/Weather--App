@@ -4,7 +4,7 @@ export default function CurrentWeather({ weatherData, defaultWeather }) {
 
   const [weather, setWeather] = useState(defaultWeather);
   useEffect(
-    (weatherData) => {
+    () => {
       handleChange(weatherData);
     },
     [weatherData]
@@ -14,14 +14,14 @@ export default function CurrentWeather({ weatherData, defaultWeather }) {
     const newWeather = { ...data };
     setWeather(newWeather);
   };
-
+  
   //Remember to add an Icon when done
   return (
     <div className="current-weather-card">
       <div className="current-weather-main">
         <div className="current-weather-summary">
-          <h2 className="current-weather-temp">{`${weather.temperature}°C`}</h2>
-          <h5 className="current-weather-condition">{weather.description}</h5>
+          <h1 className="current-weather-temp">{`${weather.temperature}°C`}</h1>
+          <p className="current-weather-condition">{weather.description}</p>
         </div>
       </div>
 
