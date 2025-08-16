@@ -17,16 +17,18 @@ export default function HourlyForecast({ hourlyForecast, defaultForecast }) {
 
   return (
     <div className="forecast-card-container">
-  {forecast
-    .filter((entry) => {
-      const hour = parseInt(entry.time.split(":")[0], 10);
-      return hour >= 6 && hour <= 21;
-    })
-    .map((entry, index) => (
-      <ForecastCard key={index} forecast={entry} />
-    ))}
-</div>
-
+      <h3>Today's forecast</h3>
+      <div className="forecast-cards">
+        {forecast
+          .filter((entry) => {
+            const hour = parseInt(entry.time.split(":")[0], 10);
+            return hour >= 6 && hour <= 21;
+          })
+          .map((entry, index) => (
+            <ForecastCard key={index} forecast={entry} />
+          ))}
+      </div>
+    </div>
   );
 }
 
@@ -35,7 +37,7 @@ function ForecastCard({ forecast }) {
     <div className="forecast-card">
       <p>{forecast.time}</p>
       <h2>Icon</h2>
-      <h5>{forecast.temp}</h5>
+      <h4>{forecast.temp}</h4>
     </div>
   );
 }

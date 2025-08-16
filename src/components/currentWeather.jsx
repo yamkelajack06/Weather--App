@@ -19,6 +19,7 @@ export default function CurrentWeather({ weatherData, defaultWeather }) {
   return (
     <div className="current-weather-card">
       <div className="current-weather-main">
+      <h1>Icon</h1>
         <div className="current-weather-summary">
           <h1 className="current-weather-temp">{`${weather.temperature}`}</h1>
           <p className="current-weather-condition">{weather.description}</p>
@@ -26,18 +27,18 @@ export default function CurrentWeather({ weatherData, defaultWeather }) {
       </div>
 
       <div className="current-weather-details">
-        <p className="current-weather-detail current-weather-rain">
+        <h4 className="current-weather-detail current-weather-rain">
           {weather.chancesOfRain}
-        </p>
-        <p className="current-weather-detail current-weather-feels-like">
+        </h4>
+        <h4 className="current-weather-detail current-weather-feels-like">
           Feels like: {weather.feelsLikeTemp}°C
-        </p>
-        <p className="current-weather-detail current-weather-wind">
+        </h4>
+        <h4 className="current-weather-detail current-weather-wind">
           Wind: {weather.wind}
-        </p>
-        <p className="current-weather-detail current-weather-uv">
+        </h4>
+        <h4 className="current-weather-detail current-weather-uv">
           UV Index: {weather.uvIndex}
-        </p>
+        </h4>
       </div>
     </div>
   );

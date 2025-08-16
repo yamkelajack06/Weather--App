@@ -21,8 +21,8 @@ export default function InputField({ getWeatherData, getHourlyForecast }) {
   };
 
   return (
-    <div>
-      <h3>City/Town: {currentCity}</h3>
+    <div className="input-form">
+      <h3>{currentCity}</h3>
       <form action="#" id="cityInputForm" onSubmit={handleSubmit}>
         <input
           id="citySearch"

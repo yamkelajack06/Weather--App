@@ -6,4 +6,11 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  --main-background-color: #1a2230;
+  --secondary-color: #30425c;
+  color: white;
+}
+
+body {
+  background-color: var(--main-background-color);
 }
