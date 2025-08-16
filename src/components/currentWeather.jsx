@@ -20,7 +20,7 @@ export default function CurrentWeather({ weatherData, defaultWeather }) {
     <div className="current-weather-card">
       <div className="current-weather-main">
         <div className="current-weather-summary">
-          <h1 className="current-weather-temp">{`${weather.temperature}°C`}</h1>
+          <h1 className="current-weather-temp">{`${weather.temperature}`}</h1>
           <p className="current-weather-condition">{weather.description}</p>
         </div>
       </div>

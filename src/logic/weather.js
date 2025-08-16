@@ -29,6 +29,19 @@ export const getThreeHourForecast = (data) => {
 
 //Get the current weather
 export const getCurrentWeather = (data) => {
+  if (!data || !data.days || data.days.length === 0) {
+    return {
+      location: "Unknown",
+      description: "No data available",
+      date: "-",
+      temperature: "-",
+      feelsLikeTemp: "-",
+      chancesOfRain: "-",
+      uvIndex: "-",
+      wind: "-",
+    };
+  }
+
   return {
     location: data.resolvedAddress,
     description: data.description,
