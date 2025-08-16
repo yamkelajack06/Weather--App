@@ -1,6 +1,4 @@
 //Fetches the data from the weather api
-import { useEffect} from "react";
-
 export default async function fetchtWeather (location) {
   try {
     const response = await fetch(
