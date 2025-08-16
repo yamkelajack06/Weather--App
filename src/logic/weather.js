@@ -69,7 +69,7 @@ export const getCurrentWeather = (data) => {
 };
 
 //Converts the temperature from deg F to deg C
-const fahrenheitToCelsius = (f) => {
+export const fahrenheitToCelsius = (f) => {
   const c = ((f - 32) * 5) / 9;
   return `${c.toFixed(1)}°C`;
 };

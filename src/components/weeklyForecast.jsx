@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { getWeatherEmoji } from "../logic/weatherEmojis";
+import { fahrenheitToCelsius } from "../logic/weather";
 
 export default function WeeklyForecast({ weeklyForecast, defaultForecast }) {
   const [forecast, setForecast] = useState(defaultForecast);
@@ -21,8 +23,9 @@ export default function WeeklyForecast({ weeklyForecast, defaultForecast }) {
             key={index}
             day={day.date} // can format to weekday later if needed
             description={day.conditions}
-            temperature={`${day.tempMin}° / ${day.tempMax}°`}
+            temperature={`${fahrenheitToCelsius(day.tempMin).replace('°C', '°')} / ${fahrenheitToCelsius(day.tempMax)}`}
             icon={day.icon}
+            conditions={day.conditions}
           />
         ))}
       </div>
@@ -30,10 +33,10 @@ export default function WeeklyForecast({ weeklyForecast, defaultForecast }) {
   );
 }
 
-function ForecastCard({ day, description, temperature, icon }) {
+function ForecastCard({ day, description, temperature, icon, conditions }) {
   return (
     <div className="weekly-forecast-card">
-      <h2>Icon</h2>
+      <h2>{getWeatherEmoji(icon, conditions)}</h2>
       <div className="weekly-details">
         <h2>{day}</h2>
         <p>{description}</p>
@@ -42,4 +45,3 @@ function ForecastCard({ day, description, temperature, icon }) {
     </div>
   );
 }
-

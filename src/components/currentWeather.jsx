@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { getWeatherEmoji } from "../logic/weatherEmojis";
 
 export default function CurrentWeather({ weatherData, defaultWeather }) {
 
@@ -15,11 +16,10 @@ export default function CurrentWeather({ weatherData, defaultWeather }) {
     setWeather(newWeather);
   };
   
-  //Remember to add an Icon when done
   return (
     <div className="current-weather-card">
       <div className="current-weather-main">
-      <h1>Icon</h1>
+      <h1>{getWeatherEmoji(weather.icon, weather.description)}</h1>
         <div className="current-weather-summary">
           <h1 className="current-weather-temp">{`${weather.temperature}`}</h1>
           <p className="current-weather-condition">{weather.description}</p>

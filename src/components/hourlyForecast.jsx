@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { getWeatherEmoji } from "../logic/weatherEmojis.js";
+import { fahrenheitToCelsius } from "../logic/weather.js";
 
 export default function HourlyForecast({ hourlyForecast, defaultForecast }) {
   const [forecast, setForecast] = useState(defaultForecast);
@@ -36,8 +38,8 @@ function ForecastCard({ forecast }) {
   return (
     <div className="forecast-card">
       <p>{forecast.time}</p>
-      <h2>Icon</h2>
-      <h4>{forecast.temp}</h4>
+      <h2>{getWeatherEmoji(forecast.icon, forecast.conditions)}</h2>
+      <h4>{fahrenheitToCelsius(forecast.temp)}</h4>
     </div>
   );
 }
