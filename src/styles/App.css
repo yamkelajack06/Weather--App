@@ -11,13 +11,10 @@ body {
   background-color: var(--main-background-color);
 }
 
-.heading {
-  margin: .3rem 1rem;
-}
-
 .App {
   margin: 2rem;
   min-height: 100vh;
+  outline: 2px solid lime;
 }
 
 .weather-container {
@@ -29,6 +26,7 @@ body {
   "today weekly";
   min-height: 95vh;
   margin: .2rem;
+  outline: 2px solid lime;
 }
 
 .input-form {
@@ -62,7 +60,8 @@ body {
 .weekly-forecast {
   margin: .5rem .5rem;
   grid-area: weekly;
-  outline: 2px solid lime;
+  display: flex;
+
 }
 
 .today-weather {
@@ -149,13 +148,12 @@ body {
   height: auto; 
   box-sizing: border-box;
   padding: 0.5rem;
+  margin-left: .5rem;
 }
 
 .weekly-forecast-card-container {
   display: flex;
-  flex-direction: column; 
   gap: 0.5rem;
-  overflow-y: auto;
 }
 
 .weekly-forecast-card {
@@ -163,6 +161,7 @@ body {
   border-radius: 0.5rem;
   padding: 0.5rem;
   display: flex;
+  width: 14.5vw;
   flex-direction: column;
   align-items: center;
   text-align: center;

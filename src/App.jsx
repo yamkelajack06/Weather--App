@@ -8,6 +8,7 @@ import {
   getThreeHourForecast,
   getWeeklyForecast,
 } from "./logic/weather";
+import "../src/styles/App.css";
 
 export default function App() {
   const defaultCurrentWeather = {
